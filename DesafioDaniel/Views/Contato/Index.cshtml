@@ -1,66 +1,52 @@
-﻿@{
-    ViewData["Title"] = "Listagem de Contatos ";
+﻿@model List<DesafioDaniel.Models.ContatoModel>
+
+@{
+    ViewData["Title"] = "Listagem de Contatos";
 }
-<div class="d-grid gap-2 d-md-flex justify-content-md-start">
-    <a class="btn btn-primary" role="button" asp-asp-controller="Contato" asp-action="Criar">Adicionar Novo Contato</a>
-</div>
-<br />
 
-    <h1 class="fs-5">Listagem de Contatos</h1>
+<div class="text-center">
+    <div class="d-flex justify-content-between mb-3">
+        <h2>Listagem de Contatos</h2>
 
-    <table class="table">
+        <a asp-controller="Contato" asp-action="Criar" class="btn btn-primary">
+            Adicionar Novo Contato
+        </a>
+    </div>
+
+    <table class="table table-striped">
         <thead>
             <tr>
-                <th scope="col">#</th>
-                <th scope="col">Nome</th>
-                <th scope="col">Email</th>
-                <th scope="col">Celular</th>
-                <th
-                <div class="btn-group" role="group">
-            
-            </div>
-                <th>
+                <th>#</th>
+                <th>Nome</th>
+                <th>Email</th>
+                <th>Celular</th>
+                <th></th>
             </tr>
         </thead>
         <tbody>
-            <tr>
-                <th scope="row">1</th>
-                <td>Mark</td>
-                <td>Lucascap9@gmail.com</td>
-                <td>45 909837284</td>
-                <th
-                <div class="btn-group" role="group">
-                  <a role="button" class="btn btn-primary" asp-asp-controller="Contato" asp-action="Editar">Editar</a>
-                  <a role="button" class="btn btn-danger" asp-asp-controller="Contato" asp-action="ApagarConfirmacao">Apagar</a>
-            </div>
-                <th>
-            </tr>
-            <tr>
-                <th scope="row">2</th>
-                <td>Jacob</td>
-                <td>Thornton@gmail.com</td>
-                <td>47 90392893</td>
-                <th
-                <div class="btn-group" role="group">
-                  <a role="button" class="btn btn-primary"asp-asp-controller="Contato" asp-action="Editar">Editar</a>
-                  <a role="button" class="btn btn-danger"asp-asp-controller="Contato" asp-action="ApagarConfirmacao">Apagar</a>
-            </div>
-                <th>
-            </tr>
-            <tr>
-                <th scope="row">3</th>
-                <td>John</td>
-                <td>Doe@gmail.com</td>
-                <td>47 99834569</td>
-                <th
-                <div class="btn-group" role="group">
-                  <a role="button" class="btn btn-primary"asp-asp-controller="Contato" asp-action="ApagarConfirmacao">Editar</a>
-                  <a role="button" class="btn btn-danger"asp-asp-controller="Contato" asp-action="ApagarConfirmacao">Apagar</a>
-            </div>
-                <th>
-            </tr>
+            @if (Model != null && Model.Any())
+
+            {
+                foreach (var contato in Model)
+                {
+                    <tr>
+                        <td>@count</td>
+                        <td>@contato.Nome</td>
+                        <td>@contato.Email</td>
+                        <td>@contato.Celular</td>
+                        <td>
+                            <a asp-controller="Contato" asp-action="Editar" asp-route-id="@contato.Id" class="btn btn-sm btn-primary">Editar</a>
+                            <a asp-controller="Contato" asp-action="ApagarConfirmacao" asp-route-id="@contato.Id" class="btn btn-sm btn-danger">Apagar</a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5">Nenhum contato cadastrado.</td>
+                </tr>
+            }
         </tbody>
     </table>
-
-
-
+</div>
