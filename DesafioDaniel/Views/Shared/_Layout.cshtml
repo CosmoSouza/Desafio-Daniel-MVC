@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/DesafioDaniel.styles.css" asp-append-version="true" />
+    <link href="https://cdn.datatables.net/v/bs5/jq-3.7.0/jszip-3.10.1/dt-2.3.5/b-3.2.5/b-html5-3.2.5/b-print-3.2.5/r-3.0.7/sl-3.1.3/datatables.min.css" rel="stylesheet" integrity="sha384-bT1ZgxJaeQtknCF9zf/4eH0HX5qi6cDFc3N+bkDPsYF4bLJwZakl8+GWn6H/p9Kc" crossorigin="anonymous">
 </head>
 <body>
     <header>
@@ -45,7 +46,11 @@
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js" integrity="sha384-VFQrHzqBh5qiJIU0uGU5CIW3+OWpdGGJM9LBnGbuIH2mkICcFZ7lPd/AAtI7SNf7" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js" integrity="sha384-/RlQG9uf0M2vcTw3CX7fbqgbj/h8wKxw7C3zu9/GxcBPRKOEcESxaxufwRXqzq6n" crossorigin="anonymous"></script>
+    <script src="https://cdn.datatables.net/v/bs5/jq-3.7.0/jszip-3.10.1/dt-2.3.5/b-3.2.5/b-html5-3.2.5/b-print-3.2.5/r-3.0.7/sl-3.1.3/datatables.min.js" integrity="sha384-NpFbNSUu5oKGCduHlbqkftYYzbk2GjBqQk3FSVYiJbnF5StggHHPq+x9/DrthYLv" crossorigin="anonymous"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

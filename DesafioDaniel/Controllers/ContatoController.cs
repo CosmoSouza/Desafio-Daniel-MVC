@@ -6,16 +6,17 @@ namespace DesafioDaniel.Controllers
 {
     public class ContatoController : Controller
     {
-        private readonly IContatoRepositorio _contatoRepositorio;
+        private readonly IContatoRepositorio contatoRepositorio;
 
         public ContatoController(IContatoRepositorio contatoRepositorio)
         {
-            _contatoRepositorio = contatoRepositorio;
+
+            this.contatoRepositorio = contatoRepositorio;
         }
 
         public IActionResult Index()
         {
-            var contatos = _contatoRepositorio.BuscarTodos();
+            var contatos = contatoRepositorio.BuscarTodos();
             return View(contatos);
         }
 
@@ -27,39 +28,80 @@ namespace DesafioDaniel.Controllers
         [HttpPost]
         public IActionResult Criar(ContatoModel contato)
         {
-            if (!ModelState.IsValid)
-                return View(contato);
+            try
+            {
+                if (ModelState.IsValid)
+                {
+                    contatoRepositorio.Adicionar(contato);
+                    TempData["MensagemSucesso"] = "Contato criado com sucesso!";
+                    return RedirectToAction("Index");
+                }
 
-            _contatoRepositorio.Adicionar(contato);
-            return RedirectToAction("Index");
+                return View(contato);
+            }
+            catch (System.Exception erro)
+            {
+                TempData["MensagemErro"] = $"Ops, nao conseguimos cadastrar seu contato, tente novamente, detalhe do erro: {erro}";
+                return RedirectToAction("Index");
+            }
         }
+
         [HttpGet]
-        public IActionResult Editar(int id)
+        public IActionResult Editar(Guid id)
         {
-            var contato = _contatoRepositorio.BuscarPorId(id);
+            var contato = contatoRepositorio.BuscarPorId(id);
             return View(contato);
         }
 
         [HttpPost]
         public IActionResult Editar(ContatoModel contato)
         {
-            if (!ModelState.IsValid)
-                return View(contato);
+            try
+            {
+                if (ModelState.IsValid)
+                {
+                    // Se chegou aqui tá tudo válido, então atualiza
+                    contatoRepositorio.Atualizar(contato);
+                    TempData["MensagemSucesso"] = "Contato alterado com sucesso!";
+                    return RedirectToAction("Index");
+                }
 
-            _contatoRepositorio.Atualizar(contato);
-            return RedirectToAction("Index");
+                return View("Editar", contato);
+            }
+            catch (System.Exception erro)
+            {
+                TempData["MensagemErro"] = $"Ops!nao conseguimos cadastrar seu contato, tente novamente, detalhe do erro {erro.Message}";
+                return RedirectToAction("Index");
+            }
+
         }
 
-        public IActionResult ApagarConfirmacao(int id)
+        public IActionResult ApagarConfirmacao(Guid id)
         {
-            var contato = _contatoRepositorio.BuscarPorId(id);
+            var contato = contatoRepositorio.BuscarPorId(id);
             return View(contato);
         }
 
         [HttpPost]
-        public IActionResult Apagar(int id)
+        public IActionResult Apagar(Guid id)
         {
-            _contatoRepositorio.Apagar(id);
+            try
+                            {
+                bool apagado = contatoRepositorio.Apagar(id);
+                if (apagado)
+                {
+                    TempData["MensagemSucesso"] = "Contato apagado com sucesso!";
+                }
+                else
+                {
+                    TempData["MensagemErro"] = "Ops! Nao conseguimos apagar seu contato.";
+                }
+            }
+            catch (System.Exception erro)
+            {
+                TempData["MensagemErro"] = $"Ops! Nao conseguimos apagar seu contato, tente novamente, detalhe do erro: {erro.Message}";
+            }
+            contatoRepositorio.Apagar(id);
             return RedirectToAction("Index");
         }
     }

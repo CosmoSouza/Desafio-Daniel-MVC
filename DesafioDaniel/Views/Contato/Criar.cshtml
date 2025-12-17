@@ -18,7 +18,6 @@
         <input asp-for="Email" class="form-control" />
         <span asp-validation-for="Email" class="text-danger"></span>
     </div>
-
     <div class="mb-3">
         <label asp-for="Celular" class="form-label"></label>
         <input asp-for="Celular" class="form-control" />
@@ -26,5 +25,7 @@
     </div>
 
     <button type="submit" class="btn btn-primary w-100 mb-2">Adicionar</button>
-    <a asp-controller="Contato" asp-action="Index" class="btn btn-secondary w-100">Voltar</a>
+    <a asp-controller="Contato" asp-action="Index" class="btn btn-secondary w-100">
+     Voltar
+    </a>
 </form>

@@ -1,12 +1,17 @@
-using DesafioDaniel.Repositorio; // IMPORTANTE
+using DesafioDaniel.Data;
+using DesafioDaniel.Repositorio;
+using Microsoft.EntityFrameworkCore; // IMPORTANTE
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddDbContext<BancoContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("BancoContext")));
 
 // MVC
 builder.Services.AddControllersWithViews();
 
-// ?? Adiciona o repositório na DI
-builder.Services.AddSingleton<IContatoRepositorio, ContatoRepositorio>();
+builder.Services.AddScoped<IContatoRepositorio, ContatoRepositorio>();
+
 
 var app = builder.Build();
 

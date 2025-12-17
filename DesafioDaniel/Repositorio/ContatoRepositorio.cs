@@ -1,80 +1,48 @@
-﻿using DesafioDaniel.Models;
+﻿using DesafioDaniel.Data;
+using DesafioDaniel.Models;
 
 namespace DesafioDaniel.Repositorio
 {
     public class ContatoRepositorio : IContatoRepositorio
     {
-        private readonly List<ContatoModel> _contatos = new();
-        private int _proximoId = 1;
+        private readonly BancoContext context;
 
-        // Construtor normal: roda uma vez só porque vamos usar Singleton
-        public ContatoRepositorio()
+        public ContatoRepositorio(BancoContext context)
         {
-            // Dados iniciais em memória
-            _contatos.Add(new ContatoModel
-            {
-                Id = _proximoId++,
-                Nome = "Mark",
-                Email = "mark@gmail.com",
-                Celular = "45 909837284"
-            });
-
-            _contatos.Add(new ContatoModel
-            {
-                Id = _proximoId++,
-                Nome = "Jacob",
-                Email = "jacob@gmail.com",
-                Celular = "47 90392893"
-            });
-
-            _contatos.Add(new ContatoModel
-            {
-                Id = _proximoId++,
-                Nome = "John",
-                Email = "john@gmail.com",
-                Celular = "47 99834569"
-            });
-        }
-
-        public List<ContatoModel> BuscarTodos()
-        {
-            return _contatos;
-        }
-
-        public ContatoModel BuscarPorId(int id)
-        {
-            return _contatos.FirstOrDefault(x => x.Id == id);
+            this.context = context;
         }
 
         public ContatoModel Adicionar(ContatoModel contato)
         {
-            contato.Id = _proximoId++;
-            _contatos.Add(contato);
+            context.Contatos.Add(contato);
+            context.SaveChanges();
             return contato;
+        }
+
+        public List<ContatoModel> BuscarTodos()
+        {
+            return context.Contatos.ToList();
+        }
+
+        public ContatoModel BuscarPorId(Guid id)
+        {
+            return context.Contatos.FirstOrDefault(c => c.Id == id);
         }
 
         public ContatoModel Atualizar(ContatoModel contato)
         {
-            var contatoExistente = BuscarPorId(contato.Id);
-
-            if (contatoExistente == null)
-                return null;
-
-            contatoExistente.Nome = contato.Nome;
-            contatoExistente.Email = contato.Email;
-            contatoExistente.Celular = contato.Celular;
-
-            return contatoExistente;
+            context.Contatos.Update(contato);
+            context.SaveChanges();
+            return contato;
         }
 
-        public bool Apagar(int id)
+        public bool Apagar(Guid id)
         {
             var contato = BuscarPorId(id);
+            if (contato == null) return false;
 
-            if (contato == null)
-                return false;
-
-            _contatos.Remove(contato);
+            context.Contatos.Remove(contato);
+            context.SaveChanges();
             return true;
         }
     }

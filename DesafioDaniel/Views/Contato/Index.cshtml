@@ -13,10 +13,27 @@
         </a>
     </div>
 
-    <table class="table table-striped">
+
+    @if (TempData["MensagemSucesso"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <button type="button" class="btn btn-danger btn-sm close-alert" arial-label="Close">X</button>
+            @TempData["MensagemSucesso"]
+        </div> 
+    }
+
+    @if (TempData["MensagemErro"] != null)
+    {
+        <div class="alert alert-danger" role="alert">
+            <button type="button" class="btn btn-danger btn-sm close-alert" arial-label="Close">X</button>
+            @TempData["MensagemErro"]
+        </div>
+    }
+
+    <table class="table table-striped" id="table-contatos">
         <thead>
             <tr>
-                <th>#</th>
+                <th>Id</th>
                 <th>Nome</th>
                 <th>Email</th>
                 <th>Celular</th>
@@ -30,7 +47,7 @@
                 foreach (var contato in Model)
                 {
                     <tr>
-                        <td>@count</td>
+                        <td>@contato.Id</td>
                         <td>@contato.Nome</td>
                         <td>@contato.Email</td>
                         <td>@contato.Celular</td>
